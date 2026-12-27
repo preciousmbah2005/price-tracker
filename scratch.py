@@ -1,0 +1,44 @@
+# items = []
+# item = {"name": "rice", "price": 500}
+# items.append(item)
+# item = {"name": "oil", "price": 1200}
+# items.append(item)
+
+# print(len(items))
+# print(items[0]["price"] + items[1]["price"])
+
+# history = []
+
+# history.append({"name": "sugar", "price": 800})
+# history.append({"name": "sugar", "price": 700})   # sugar now costs 700
+
+# old = history[0]["price"]
+# new = history[1]["price"]
+
+# if new < old:
+#     print(f"Price dropped by {old - new}")
+
+def price_drop(history, name):
+    prices = []
+    for record in history:
+        if record["name"] == name:
+            prices.append(record["price"])
+
+    if len(prices) < 2:
+        return 0
+
+    old = prices[-2]
+    new = prices[-1]
+
+    if new < old:
+        return old - new
+    return 0
+
+history = [
+    {"name": "sugar", "price": 800},
+    {"name": "rice", "price": 500},
+    {"name": "sugar", "price": 900},
+    {"name": "sugar", "price": 750},
+]
+
+print(price_drop(history, "sugar"))
