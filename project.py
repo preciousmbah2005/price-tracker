@@ -3,7 +3,19 @@ def main():
 
 
 def add_item(history, name, price):
-    ...
+    history.append({"name": name, "price": float(price)})
+
+
+history = []
+
+for price in ["abc", "1200"]:
+    try:
+        add_item(history, "oil", price)
+        print("Saved")
+    except ValueError:
+        print("Please enter a number")
+
+print(len(history))
 
 
 def price_drop(history, name):
@@ -33,4 +45,3 @@ def load_history(filename):
 
 if __name__ == "__main__":
     main()
-    
