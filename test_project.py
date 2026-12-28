@@ -1,6 +1,5 @@
-from project import price_drop
 import pytest
-from project import add_item, price_drop
+from project import add_item, load_history, price_drop, save_history
 
 
 def test_price_drop():
@@ -26,3 +25,13 @@ def test_add_item():
         add_item(history, "oil", "abc")
 
     assert len(history) == 1
+
+
+def test_save_and_load(tmp_path):
+    filename = tmp_path / "history.json"
+    assert load_history(filename) == []
+
+    history = [{"name": "oil", "price": 1200.0}]
+    save_history(history, filename)
+    assert load_history(filename) == history
+    

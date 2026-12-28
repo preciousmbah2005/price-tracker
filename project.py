@@ -1,3 +1,5 @@
+import json
+
 def main():
     ...
 
@@ -36,11 +38,16 @@ def price_drop(history, name):
 
 
 def save_history(history, filename):
-    ...
+    with open(filename, "w") as file:
+        json.dump(history, file)
 
 
 def load_history(filename):
-    ...
+    try:
+        with open(filename) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
 
 
 if __name__ == "__main__":
