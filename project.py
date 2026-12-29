@@ -5,11 +5,12 @@ def main():
     history = load_history("history.json")
 
     while True:
-        choice = input("1. Add  2. Show  3. Quit: ").strip().title()
+        choice = input("1. Add  2. Show  3. Quit 4. Delete: ").strip().title()
 
         if choice == "1":
             name = input("Item: ").strip().title()
             price = input("Price: ")
+            
             try:
                 add_item(history, name, price)
                 save_history(history, "history.json")         
@@ -18,13 +19,24 @@ def main():
                     print(f"Price dropped by {drop}")
             except ValueError:
                 print("Please enter a number")
+
         elif choice == "2":
-            for record in history:
-                print(f"{record['name']}: {record['price']} XAF")
+            print("\nHistory:")
+            for number, record in enumerate(history, start=1):
+                print(f"{number}. {record['name']}: {record['price']} XAF")
+
         elif choice == "3":
             break
+
+        elif choice == "4":
+            try:
+                delete_item(history, input("Number to delete: "))
+                save_history(history, "history.json")
+            except (ValueError, IndexError):
+                print("Please enter a number from the list")
+
         else:
-            print("Please choose 1, 2 or 3")
+            print("Please choose 1, 2, 3 or 4")
 
 
 def add_item(history, name, price):
@@ -60,6 +72,11 @@ def load_history(filename):
     except FileNotFoundError:
         return []
 
+def delete_item(history, number):
+    position = int(number) - 1
+    if position < 0 or position >= len(history):
+        raise IndexError
+    history.pop(position)
 
 if __name__ == "__main__":
     main()
