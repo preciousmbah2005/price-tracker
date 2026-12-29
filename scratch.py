@@ -74,10 +74,18 @@
 # print(len(history))
 # print(history[0]["name"])
 
-import json
+# import json
 
-try:
-    with open("practice.json") as file:
-        history = json.load(file)
-except FileNotFoundError:
-    history = []
+# try:
+#     with open("practice.json") as file:
+#         history = json.load(file)
+# except FileNotFoundError:
+#     history = []
+
+from project import add_item, save_history, load_history
+
+history = load_history("history.json")
+add_item(history, "sugar", "800")
+save_history(history, "history.json")
+
+print(len(load_history("history.json")))

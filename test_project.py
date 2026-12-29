@@ -14,8 +14,6 @@ def test_price_drop():
     assert price_drop(history, "sugar") == 100
 
 
-
-
 def test_add_item():
     history = []
     add_item(history, "oil", "1200")
@@ -27,11 +25,10 @@ def test_add_item():
     assert len(history) == 1
 
 
-def test_save_and_load(tmp_path):
+def test_load_history(tmp_path):
     filename = tmp_path / "history.json"
     assert load_history(filename) == []
 
     history = [{"name": "oil", "price": 1200.0}]
     save_history(history, filename)
     assert load_history(filename) == history
-    
