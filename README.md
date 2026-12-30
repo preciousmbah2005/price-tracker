@@ -1,7 +1,6 @@
-
 # Price Tracker
 
-#### Video Demo:  <URL HERE></url>
+#### Video Demo:  [youtu.be/KX3Vx0GB3QA](https://youtu.be/KX3Vx0GB3QA)<URL HERE></url>
 
 #### Description:
 
