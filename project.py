@@ -71,12 +71,14 @@ def load_history(filename):
             return json.load(file)
     except FileNotFoundError:
         return []
+    
 
 def delete_item(history, number):
     position = int(number) - 1
     if position < 0 or position >= len(history):
         raise IndexError
     history.pop(position)
+
 
 if __name__ == "__main__":
     main()
